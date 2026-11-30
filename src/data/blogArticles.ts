@@ -1,3 +1,6 @@
+import leadMagnetCover from '../assets/photos/expert-articles/workflow.jpg';
+import leadMagnetGuide from './lead-magnet-guide.json';
+export { leadMagnetCover };
 import type { ImageMetadata } from 'astro';
 import huntLadderCover from '../assets/photos/team-collaboration.jpg';
 import huntLadderGuide from './hunt-ladder-guide.json';
@@ -32,6 +35,7 @@ export interface BlogArticleCard {
 
 // Only published materials appear on the site.
 export const blogArticles: BlogArticleCard[] = [
+  { cover: leadMagnetCover, slug: 'lid-magnit-v-b2b', title: leadMagnetGuide.title, description: leadMagnetGuide.description, dateTime: '2026-11-30', readingTime: leadMagnetGuide.readingTime, featured: true, status: 'published' },
   { cover: huntLadderCover, slug: 'lestnitsa-hanta-v-b2b', title: huntLadderGuide.title, description: huntLadderGuide.description, dateTime: '2026-11-26', readingTime: huntLadderGuide.readingTime, featured: true, status: 'published' },
   { cover: expertArticlesGuideCover, slug: 'ekspertnye-stati-dlya-biznesa', title: expertArticlesGuide.title, description: expertArticlesGuide.description, dateTime: '2026-11-25', readingTime: expertArticlesGuide.readingTime, featured: true, status: 'published' },
   { cover: strategyGuideCover, slug: 'kontent-strategiya-primer-shablon', title: strategyGuide.title, description: strategyGuide.description, dateTime: '2026-11-23', readingTime: strategyGuide.readingTime, featured: true, status: 'published' },
