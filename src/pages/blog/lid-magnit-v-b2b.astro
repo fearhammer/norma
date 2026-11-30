@@ -1,8 +1,11 @@
 ---
+import ArticleComment from '../../components/ArticleComment.astro';
+import ArticlePullQuote from '../../components/ArticlePullQuote.astro';
 import BlogArticle from '../../layouts/BlogArticle.astro';
 import ArticleRelated from '../../components/ArticleRelated.astro';
 import article from '../../data/lead-magnet-guide.json';
 import { leadMagnetCover as cover } from '../../data/blogArticles';
+const parts = article.body.split(/(<!--CALLOUT-\d+-->)/);
 const slug = 'lid-magnit-v-b2b';
 const schema = { '@context': 'https://schema.org', '@type': 'Article', headline: article.title, description: article.description, datePublished: '2026-11-30', dateModified: '2026-11-30', author: { '@type': 'Organization', name: 'Norma Studio', url: 'https://norma-studio.ru/' }, mainEntityOfPage: `https://norma-studio.ru/blog/${slug}/`, image: new URL(cover.src, Astro.site).href, inLanguage: 'ru-RU', publisher: { '@type': 'Organization', name: 'Norma Studio', url: 'https://norma-studio.ru/' } };
 const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: article.faq.map(item => ({ '@type': 'Question', name: item.question, acceptedAnswer: { '@type': 'Answer', text: item.answer } })) };
@@ -10,7 +13,12 @@ const breadcrumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList
 ---
 <BlogArticle title={article.title} seoTitle={article.seoTitle} description={article.description} category="Контент-маркетинг" date="30 ноября 2026" dateTime="2026-11-30" readingTime={article.readingTime} cover={cover} coverAlt="Команда обсуждает рабочие материалы и задачи проекта" contents={article.contents}>
   <Fragment slot="intro" set:html={article.intro} />
-  <Fragment set:html={article.body} />
+  {parts.map(part => {
+    const match = part.match(/^<!--CALLOUT-(\d+)-->$/);
+    if (!match) return <Fragment set:html={part} />;
+    const callout = article.callouts[Number(match[1])];
+    return callout.kind === 'comment' ? <ArticleComment quote={callout.text} /> : <ArticlePullQuote quote={callout.text} />;
+  })}
   <script type="application/ld+json" set:html={JSON.stringify([schema, faqSchema, breadcrumbs]).replace(/</g, '\\u003c')} />
   <ArticleRelated slot="related" currentSlug={slug} />
 </BlogArticle>
