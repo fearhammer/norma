@@ -75,12 +75,14 @@ export function getRelatedArticles(currentSlug: string, includePreviews = false,
   const secondFeature = takeFeature();
   const remaining = candidates.filter(article => !selected.has(article.slug));
 
-  return {
-    firstFeature,
-    firstRow: remaining.slice(0, 3),
-    secondFeature,
-    secondRow: showAll ? remaining.slice(3) : remaining.slice(3, 6),
-  };
+  const ordered = [firstFeature, ...remaining.slice(0, 3), secondFeature, ...remaining.slice(3)]
+    .filter((article): article is BlogArticleCard => Boolean(article));
+  const visible = showAll ? ordered : ordered.slice(0, 8);
+  return Array.from({ length: Math.ceil(visible.length / 4) }, (_, index) => ({
+    feature: visible[index * 4],
+    row: visible.slice(index * 4 + 1, index * 4 + 4),
+    reversed: index % 2 === 1,
+  }));
 }
 
 export const blogArticleHref = (slug: string) => `${import.meta.env.BASE_URL}blog/${slug}/`;
