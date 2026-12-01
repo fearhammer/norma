@@ -1,3 +1,6 @@
+import seoTextsCover from '../assets/photos/expert-articles/writing.jpg';
+import seoTextsGuide from './seo-texts-guide.json';
+export { seoTextsCover };
 import leadMagnetCover from '../assets/photos/expert-articles/workflow.jpg';
 import leadMagnetGuide from './lead-magnet-guide.json';
 export { leadMagnetCover };
@@ -35,6 +38,7 @@ export interface BlogArticleCard {
 
 // Only published materials appear on the site.
 export const blogArticles: BlogArticleCard[] = [
+  { cover: seoTextsCover, slug: 'seo-teksty-dlya-biznesa', title: seoTextsGuide.title, description: seoTextsGuide.description, dateTime: '2026-12-01', readingTime: seoTextsGuide.readingTime, featured: true, status: 'published' },
   { cover: leadMagnetCover, slug: 'lid-magnit-v-b2b', title: leadMagnetGuide.title, description: leadMagnetGuide.description, dateTime: '2026-11-30', readingTime: leadMagnetGuide.readingTime, featured: true, status: 'published' },
   { cover: huntLadderCover, slug: 'lestnitsa-hanta-v-b2b', title: huntLadderGuide.title, description: huntLadderGuide.description, dateTime: '2026-11-26', readingTime: huntLadderGuide.readingTime, featured: true, status: 'published' },
   { cover: expertArticlesGuideCover, slug: 'ekspertnye-stati-dlya-biznesa', title: expertArticlesGuide.title, description: expertArticlesGuide.description, dateTime: '2026-11-25', readingTime: expertArticlesGuide.readingTime, featured: true, status: 'published' },
@@ -48,7 +52,7 @@ export const blogArticles: BlogArticleCard[] = [
 const newestFirst = (a: BlogArticleCard, b: BlogArticleCard) =>
   b.dateTime.localeCompare(a.dateTime) || a.slug.localeCompare(b.slug);
 
-export function getRelatedArticles(currentSlug: string, includePreviews = false) {
+export function getRelatedArticles(currentSlug: string, includePreviews = false, showAll = false) {
   const published = blogArticles
     .filter(article => article.slug !== currentSlug && article.status === 'published')
     .sort(newestFirst);
@@ -75,7 +79,7 @@ export function getRelatedArticles(currentSlug: string, includePreviews = false)
     firstFeature,
     firstRow: remaining.slice(0, 3),
     secondFeature,
-    secondRow: remaining.slice(3, 6),
+    secondRow: showAll ? remaining.slice(3) : remaining.slice(3, 6),
   };
 }
 

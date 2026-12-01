@@ -3,9 +3,9 @@ import { blogArticleDate, blogArticleHref, getRelatedArticles } from '../data/bl
 import type { BlogArticleCard } from '../data/blogArticles';
 import '../styles/article-related.css';
 
-interface Props { currentSlug?: string; includePreviews?: boolean; title?: string; id?: string; className?: string; hideHeading?: boolean; }
-const { currentSlug = '', includePreviews = false, title = 'Другие материалы', id = 'related', className = '', hideHeading = false } = Astro.props;
-const { firstFeature, firstRow, secondFeature, secondRow } = getRelatedArticles(currentSlug, includePreviews);
+interface Props { currentSlug?: string; includePreviews?: boolean; title?: string; id?: string; className?: string; hideHeading?: boolean; showAll?: boolean; }
+const { currentSlug = '', includePreviews = false, title = 'Другие материалы', id = 'related', className = '', hideHeading = false, showAll = false } = Astro.props;
+const { firstFeature, firstRow, secondFeature, secondRow } = getRelatedArticles(currentSlug, includePreviews, showAll);
 ---
 <section id={id} class:list={['article-related', 'container', className]} aria-labelledby={hideHeading ? undefined : `${id}-title`} aria-label={hideHeading ? title : undefined}>
   {!hideHeading && <div class="article-related-heading">
