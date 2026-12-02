@@ -1,6 +1,6 @@
 ---
 interface Props {
-  items: { quote: string; name: string; company: string; initials: string }[];
+  items: { quote: string; name: string; company: string }[];
 }
 const { items } = Astro.props;
 ---
@@ -10,9 +10,6 @@ const { items } = Astro.props;
       <figure class="testimonial">
         <blockquote><p>{item.quote}</p></blockquote>
         <figcaption>
-          <span class="testimonial-avatar" aria-hidden="true">
-            {item.initials}
-          </span>
           <span class="testimonial-name">{item.name}</span>
           <span class="testimonial-company">{item.company}</span>
         </figcaption>

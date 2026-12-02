@@ -275,8 +275,7 @@ h2 { color: var(--color-heading); font-size: 3.375rem; line-height: .9; letter-s
 .testimonial { min-height: 320px; margin: 0; padding: 34px; border: 1px solid #e7d9cd; border-radius: 10px; background: #f0e4d9; color: var(--color-heading); display: flex; flex-direction: column; justify-content: space-between; }
 .testimonial:nth-child(even) { background: #f5e4d7; }
 .testimonial blockquote { margin: 0; font-size: 1.375rem; line-height: 1.16; font-weight: 500; letter-spacing: -.012em; }
-.testimonial figcaption { display: grid; grid-template-columns: 52px 1fr; column-gap: 12px; align-items: center; margin-top: 64px; }
-.testimonial-avatar { grid-row: span 2; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: #d8c3b1; font-size: 0.875rem; }
+.testimonial figcaption { display: grid; grid-template-columns: 1fr; align-items: center; margin-top: 64px; }
 .testimonial-name { align-self: end; font-size: 0.875rem; font-weight: 500; }
 .testimonial-company { align-self: start; font-size: 0.75rem; }
 .examples-banner { position: relative; isolation: isolate; display: flex; min-height: 396px; margin-block: 20px 50px; overflow: hidden; border-radius: 10px; background: #d6c9bb; scroll-margin-top: 90px; }
